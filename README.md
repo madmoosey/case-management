@@ -95,6 +95,10 @@ cd frontend && npm run typecheck
 cd frontend && npm test                  # 14 unit tests of the UI's logic
 ```
 
+Every pull request runs all of this in GitHub Actions
+(`.github/workflows/tests.yml`): the backend suite on SQLite and again on
+PostgreSQL with Redis, then the frontend typecheck, unit tests and build.
+
 Two tests need real row locks and are skipped on SQLite. If you have a local
 PostgreSQL, setting `POSTGRES_HOST` (and `POSTGRES_DB`, `POSTGRES_USER`,
 `POSTGRES_PASSWORD` as needed) runs everything against it. Along with
@@ -410,5 +414,5 @@ ordinary password sign-in, with the seeded [superuser](#admin).
    column; nothing else changes shape.
 6. **Badge colours for new statuses.** A status added in the admin shows in
    the UI with a default colour until one is added in `frontend/src/types.ts`.
-7. Frontend component tests (only the logic in `caseLogic.ts` is tested), CI,
+7. Frontend component tests (only the logic in `caseLogic.ts` is tested) and
    structured logging.

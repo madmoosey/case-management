@@ -1,0 +1,5 @@
+# Python 3.14+
+Django==5.2.17
+djangorestframework==3.18.3
+redis==8.2.0              # optional: only used if REDIS_URL is set
+psycopg[binary]==3.3.9    # optional: only used if POSTGRES_HOST is set

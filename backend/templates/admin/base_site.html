@@ -1,0 +1,61 @@
+{% extends "admin/base_site.html" %}
+
+{# The admin's colours, in place of Django's blue and yellow: indigo with an
+   amber accent. Django's admin reads every colour from the variables below,
+   and defines them three times (light, dark by system setting, dark by the
+   toggle in the header), so the theme sets them in the same three places.
+   The title text is set in config/urls.py. #}
+{% block extrastyle %}{{ block.super }}
+<style>
+  html[data-theme="light"],
+  :root {
+    --primary: #4f46e5;
+    --secondary: #3730a3;
+    --accent: #fbbf24;
+
+    --header-color: #e0e7ff;
+    --breadcrumbs-fg: #c7d2fe;
+    --breadcrumbs-bg: #312e81;
+
+    --link-fg: #4338ca;
+    --link-hover-color: #1e1b4b;
+
+    --selected-row: #eef2ff;
+
+    --button-hover-bg: #312e81;
+    --default-button-bg: #312e81;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #312e81;
+      --secondary: #3730a3;
+
+      --link-fg: #a5b4fc;
+      --link-hover-color: #c7d2fe;
+      --link-selected-fg: #818cf8;
+
+      --selected-row: #1e1b4b;
+
+      --button-hover-bg: #4338ca;
+      --default-button-bg: #4f46e5;
+      --default-button-hover-bg: #4338ca;
+    }
+  }
+
+  html[data-theme="dark"] {
+    --primary: #312e81;
+    --secondary: #3730a3;
+
+    --link-fg: #a5b4fc;
+    --link-hover-color: #c7d2fe;
+    --link-selected-fg: #818cf8;
+
+    --selected-row: #1e1b4b;
+
+    --button-hover-bg: #4338ca;
+    --default-button-bg: #4f46e5;
+    --default-button-hover-bg: #4338ca;
+  }
+</style>
+{% endblock %}

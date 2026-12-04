@@ -1,0 +1,15 @@
+/* Layout and components come from Bootstrap. Only what it lacks is here. */
+
+body {
+  background: var(--bs-tertiary-bg);
+}
+
+.case-ref {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the list usable when it holds many pages of cases. */
+.case-list {
+  max-height: calc(100vh - 11rem);
+  overflow-y: auto;
+}

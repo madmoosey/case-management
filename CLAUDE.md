@@ -1,0 +1,3 @@
+- Run tests with `docker compose run --rm backend python manage.py test` when using Docker.
+- Typecheck the frontend with `npm run typecheck` in the `frontend` folder.
+- Do not add write access to the admin for cases; changes must go through the workflow rules.
